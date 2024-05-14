@@ -1,19 +1,27 @@
-import React from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { useProductDetails } from '../context/ProductContext';
-import Loader from '../components/Loader';
-import { SiOpenproject } from 'react-icons/si';
-import { IoMdPricetag } from 'react-icons/io';
-import { FaArrowLeft } from 'react-icons/fa';
-import Styles from './DetailsPage.module.css';
+import React, { useEffect } from "react";
+import { Link, useParams } from "react-router-dom";
+import Loader from "../components/Loader";
+import { SiOpenproject } from "react-icons/si";
+import { IoMdPricetag } from "react-icons/io";
+import { FaArrowLeft } from "react-icons/fa";
+import Styles from "./DetailsPage.module.css";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchProducts } from "../features/product/productSlice";
 
 function DetailsPage() {
   const { id } = useParams();
 
-  //convert to int (+id)
-  const productsDetails = useProductDetails(+id);
+  const dispatch = useDispatch();
 
-  if (!productsDetails) return <Loader />
+  useEffect(() => {
+    dispatch(fetchProducts());
+  }, []);
+
+  const productsDetails = useSelector((store) =>
+    store.product.products.find((i) => i.id == +id)
+  );
+
+  if (!productsDetails) return <Loader />;
 
   return (
     <div className={Styles.container}>
@@ -26,18 +34,18 @@ function DetailsPage() {
           {productsDetails.category}
         </p>
         <div>
-        <span className={Styles.price}>
-          <IoMdPricetag />
-          {productsDetails.price} $
-        </span>
-        <Link to="/products">
-          <FaArrowLeft />
-          <span>Back to shop</span>
-        </Link>
-      </div>
+          <span className={Styles.price}>
+            <IoMdPricetag />
+            {productsDetails.price} $
+          </span>
+          <Link to="/products">
+            <FaArrowLeft />
+            <span>Back to shop</span>
+          </Link>
+        </div>
       </div>
     </div>
-  )
+  );
 }
 
-export default DetailsPage
+export default DetailsPage;

@@ -1,35 +1,30 @@
-import React from 'react'
-// import { useCart } from "../context/CartContext.jsx";
-import BasketCard from '../components/BasketCard.jsx';
-import BasketSidebar from '../components/BasketSidebar.jsx';
-
+import React from "react";
+import BasketCard from "../components/BasketCard.jsx";
+import BasketSidebar from "../components/BasketSidebar.jsx";
 import Styles from "./CheckoutPage.module.css";
+import { useSelector } from "react-redux";
 
 function CheckoutPage() {
-  // const [state, dispatch] = useCart();
+  const state = useSelector((store) => store.cart);
 
-  // const clickHandler = (type, payload) => {
-  //   dispatch({ type, payload });
-  // }
-
-  // if (!state.itemsCounter) {
-  //   return (
-  //     <div className={Styles.container} >
-  //       <p>Empty</p>
-  //     </div>
-  //   )
-  // }
+  if (!state.itemsCounter) {
+    return (
+      <div className={Styles.container}>
+        <p>Empty</p>
+      </div>
+    );
+  }
 
   return (
-    <div className={Styles.container} >
-      {/* <BasketSidebar state={state} clickHandler={clickHandler} />
+    <div className={Styles.container}>
+      <BasketSidebar state={state} />
       <div className={Styles.products}>
         {state.selectedItems.map((product) => (
-          <BasketCard key={product.id} data={product} clickHandler={clickHandler} />
+          <BasketCard key={product.id} data={product} />
         ))}
-      </div> */}
+      </div>
     </div>
-  )
+  );
 }
 
-export default CheckoutPage
+export default CheckoutPage;
